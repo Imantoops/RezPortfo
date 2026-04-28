@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Alex Mercer — Full-Stack Engineer</title>
+<title>Reza Ghalambor Dezfouli — Product Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet"/>
 
 <style>
-/* ==================== DESIGN TOKENS ==================== */
 :root {
   --bg: #0a0a0a;
   --surface: #111111;
@@ -27,11 +26,9 @@
   --font-mono: 'DM Mono', monospace;
   --font-serif: 'Fraunces', serif;
   --radius: 3px;
-  --radius-lg: 6px;
   --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
 }
 
-/* ==================== RESET ==================== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
 body{background:var(--bg);color:var(--text);font-family:var(--font-display);line-height:1.6;overflow-x:hidden;cursor:none}
@@ -41,46 +38,40 @@ img{display:block;max-width:100%}
 button{background:none;border:none;cursor:none;font-family:inherit;color:inherit}
 ::selection{background:var(--accent);color:#000}
 
-/* ==================== CUSTOM CURSOR ==================== */
-#cursor{position:fixed;top:0;left:0;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.15s,height 0.15s,background 0.15s;mix-blend-mode:difference}
+#cursor{position:fixed;top:0;left:0;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.15s,height 0.15s;mix-blend-mode:difference}
 #cursor-ring{position:fixed;top:0;left:0;width:32px;height:32px;border:1px solid rgba(212,168,83,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.08s linear}
 body:has(a:hover) #cursor,body:has(button:hover) #cursor{width:20px;height:20px}
 
-/* ==================== NOISE TEXTURE ==================== */
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.6}
 
-/* ==================== SCROLLBAR ==================== */
 ::-webkit-scrollbar{width:2px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--border2)}
 
-/* ==================== LAYOUT ==================== */
 .wrapper{max-width:1200px;margin:0 auto;padding:0 40px}
 section{position:relative;z-index:1}
 
-/* ==================== NAV ==================== */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:all 0.3s}
 nav.scrolled{background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);border-color:var(--border)}
 .nav-logo{font-size:14px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent)}
 .nav-links{display:flex;gap:32px;align-items:center}
 .nav-links a{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);transition:color var(--transition)}
-.nav-links a:hover{color:var(--text)}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
 .nav-cta{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;border:1px solid var(--border2);padding:8px 18px;color:var(--text);transition:all var(--transition)}
 .nav-cta:hover{border-color:var(--accent);color:var(--accent)}
 .nav-status{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--accent3)}
 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
 
-/* ==================== HERO ==================== */
 #hero{min-height:100vh;display:flex;align-items:center;padding:120px 40px 80px;position:relative;overflow:hidden}
 .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:0.3;mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,black,transparent)}
 .hero-content{max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:2}
 .hero-tag{font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:0.1em;margin-bottom:32px;display:flex;align-items:center;gap:12px}
 .hero-tag::before{content:'';width:32px;height:1px;background:var(--accent)}
-.hero-name{font-size:clamp(56px,8vw,108px);font-weight:800;line-height:0.95;letter-spacing:-0.03em;margin-bottom:8px}
+.hero-name{font-size:clamp(44px,6.5vw,96px);font-weight:800;line-height:0.95;letter-spacing:-0.03em;margin-bottom:8px}
 .hero-name span{color:var(--accent);font-style:italic;font-family:var(--font-serif);font-weight:300}
-.hero-role{font-size:clamp(18px,2.5vw,28px);color:var(--text-muted);font-weight:400;margin-bottom:40px;font-family:var(--font-serif);font-style:italic}
-.hero-desc{max-width:520px;font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:56px}
+.hero-role{font-size:clamp(16px,2vw,24px);color:var(--text-muted);font-weight:400;margin-bottom:40px;font-family:var(--font-serif);font-style:italic}
+.hero-desc{max-width:560px;font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:56px}
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
 .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#000;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:14px 28px;transition:all var(--transition)}
 .btn-primary:hover{background:#e8bd6a;transform:translateY(-1px)}
@@ -94,21 +85,19 @@ nav.scrolled{background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);border-co
 .stat-num{font-size:36px;font-weight:800;color:var(--accent);line-height:1}
 .stat-label{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.12em}
 
-/* ==================== SECTION HEADERS ==================== */
 .section-header{margin-bottom:64px}
 .section-tag{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .section-tag::before{content:'';width:24px;height:1px;background:var(--accent)}
 .section-title{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-0.03em;line-height:1}
 .section-title em{font-family:var(--font-serif);font-weight:300;font-style:italic;color:var(--text-muted)}
 
-/* ==================== ABOUT ==================== */
 #about{padding:120px 40px}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
 .about-text p{font-size:16px;color:var(--text-muted);line-height:1.9;margin-bottom:20px}
 .about-text p strong{color:var(--text);font-weight:600}
 .about-aside{position:sticky;top:100px}
 .profile-card{background:var(--surface);border:1px solid var(--border);padding:32px;margin-bottom:24px}
-.profile-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin-bottom:20px;color:#000}
+.profile-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:20px;color:#000}
 .profile-name{font-size:18px;font-weight:700;margin-bottom:4px}
 .profile-title{font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:20px}
 .profile-meta{border-top:1px solid var(--border);padding-top:20px;display:flex;flex-direction:column;gap:10px}
@@ -119,7 +108,6 @@ nav.scrolled{background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);border-co
 .tech-tag{font-family:var(--font-mono);font-size:11px;border:1px solid var(--border2);padding:5px 10px;color:var(--text-muted);letter-spacing:0.05em;transition:all var(--transition)}
 .tech-tag:hover{border-color:var(--accent);color:var(--accent)}
 
-/* ==================== SKILLS ==================== */
 #skills{padding:120px 40px;background:var(--surface)}
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
 .skill-category{background:var(--surface);padding:40px 32px}
@@ -133,7 +121,6 @@ nav.scrolled{background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);border-co
 .skill-item.visible .skill-bar-fill{transform:scaleX(1)}
 .skill-pct{font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
 
-/* ==================== EXPERIENCE ==================== */
 #experience{padding:120px 40px}
 .timeline{position:relative}
 .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
@@ -143,71 +130,35 @@ nav.scrolled{background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);border-co
 .timeline-date{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;margin-bottom:8px}
 .timeline-company{font-size:22px;font-weight:700;margin-bottom:4px}
 .timeline-role{font-size:14px;color:var(--text-muted);font-family:var(--font-serif);font-style:italic;margin-bottom:20px}
-.timeline-desc{font-size:14px;color:var(--text-muted);line-height:1.8;max-width:600px;margin-bottom:20px}
+.timeline-desc{font-size:14px;color:var(--text-muted);line-height:1.8;max-width:640px;margin-bottom:20px}
+.timeline-desc ul{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.timeline-desc li{padding-left:16px;position:relative}
+.timeline-desc li::before{content:'—';position:absolute;left:0;color:var(--accent)}
 .timeline-tags{display:flex;flex-wrap:wrap;gap:8px}
 .timeline-tag{font-family:var(--font-mono);font-size:10px;background:var(--surface);border:1px solid var(--border);padding:4px 10px;color:var(--text-muted)}
 
-/* ==================== PROJECTS ==================== */
 #projects{padding:120px 40px;background:var(--surface)}
 .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
-.project-card{background:var(--surface);padding:40px;position:relative;overflow:hidden;transition:background var(--transition);group:hover}
+.project-card{background:var(--surface);padding:40px;position:relative;overflow:hidden;transition:background var(--transition)}
 .project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,168,83,0.03),transparent);opacity:0;transition:opacity var(--transition)}
 .project-card:hover{background:var(--surface2)}
 .project-card:hover::before{opacity:1}
 .project-num{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-bottom:32px}
-.project-title{font-size:22px;font-weight:700;margin-bottom:12px;transition:color var(--transition)}
+.project-title{font-size:20px;font-weight:700;margin-bottom:12px;transition:color var(--transition);line-height:1.3}
 .project-card:hover .project-title{color:var(--accent)}
 .project-desc{font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:28px}
 .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
 .project-tag{font-family:var(--font-mono);font-size:10px;background:var(--bg);border:1px solid var(--border2);padding:3px 8px;color:var(--text-muted)}
-.project-links{display:flex;gap:16px}
-.project-link{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:0.05em;display:flex;align-items:center;gap:6px;transition:color var(--transition)}
-.project-link:hover{color:var(--accent)}
-.project-link svg{width:12px;height:12px}
+.project-result{font-family:var(--font-mono);font-size:11px;color:var(--accent3);display:flex;align-items:center;gap:6px}
+.project-result::before{content:'↑';font-size:13px}
 .project-featured{grid-column:1/-1}
 .project-featured .project-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.project-screenshot{background:var(--bg);border:1px solid var(--border2);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);letter-spacing:0.08em;position:relative;overflow:hidden}
-.screenshot-ui{position:absolute;inset:12px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column}
-.ui-topbar{height:24px;background:var(--surface2);display:flex;align-items:center;padding:0 8px;gap:4px}
-.ui-dot{width:5px;height:5px;border-radius:50%}
-.ui-body{flex:1;padding:8px;display:grid;grid-template-columns:1fr 3fr;gap:4px}
-.ui-sidebar{background:var(--bg);border:1px solid var(--border);}
-.ui-main{background:var(--bg);border:1px solid var(--border);padding:8px;display:flex;flex-direction:column;gap:4px}
-.ui-line{height:4px;background:var(--border2);border-radius:2px}
-.ui-line.short{width:60%}
-.ui-line.accent{background:rgba(212,168,83,0.3)}
+.impact-box{background:var(--bg);border:1px solid var(--border2);padding:32px;display:flex;flex-direction:column;gap:20px}
+.impact-metric{display:flex;flex-direction:column;gap:4px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.impact-metric:last-child{border-bottom:none;padding-bottom:0}
+.impact-num{font-size:32px;font-weight:800;color:var(--accent);line-height:1}
+.impact-label{font-family:var(--font-mono);font-size:11px;color:var(--text-muted)}
 
-/* ==================== ARCHITECTURE ==================== */
-#architecture{padding:120px 40px}
-.arch-container{background:var(--surface);border:1px solid var(--border);padding:48px}
-.arch-title{font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:40px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.arch-diagram{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border)}
-.arch-layer{background:var(--surface);padding:24px 28px;display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start}
-.arch-layer-label{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.15em;padding-top:4px}
-.arch-layer-content{display:flex;flex-wrap:wrap;gap:8px}
-.arch-node{font-family:var(--font-mono);font-size:11px;border:1px solid var(--border2);padding:6px 12px;color:var(--text-muted);position:relative}
-.arch-node.highlight{border-color:var(--accent);color:var(--accent);background:rgba(212,168,83,0.05)}
-.arch-node.accent2{border-color:var(--accent2);color:var(--accent2);background:rgba(139,92,246,0.05)}
-.arch-node.accent3{border-color:var(--accent3);color:var(--accent3);background:rgba(16,185,129,0.05)}
-.file-tree{background:var(--bg);border:1px solid var(--border);padding:28px;font-family:var(--font-mono);font-size:12px;line-height:2;margin-top:32px}
-.ft-dir{color:var(--accent)}
-.ft-file{color:var(--text-muted);padding-left:20px}
-.ft-file::before{content:'├─ ';color:var(--text-dim)}
-.ft-file.last::before{content:'└─ '}
-.ft-comment{color:var(--text-dim);font-style:italic;padding-left:20px}
-.api-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12px;margin-top:32px}
-.api-table th{text-align:left;font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.12em;padding:10px 16px;border-bottom:1px solid var(--border)}
-.api-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
-.api-table tr:last-child td{border-bottom:none}
-.api-method{padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:0.05em}
-.api-method.get{background:rgba(16,185,129,0.1);color:var(--accent3);border:1px solid rgba(16,185,129,0.2)}
-.api-method.post{background:rgba(212,168,83,0.1);color:var(--accent);border:1px solid rgba(212,168,83,0.2)}
-.api-method.put{background:rgba(139,92,246,0.1);color:var(--accent2);border:1px solid rgba(139,92,246,0.2)}
-.api-method.delete{background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.2)}
-.api-route{color:var(--text)}
-.api-desc{color:var(--text-muted)}
-
-/* ==================== CONTACT ==================== */
 #contact{padding:120px 40px;background:var(--surface)}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
 .contact-form{display:flex;flex-direction:column;gap:20px}
@@ -216,263 +167,246 @@ nav.scrolled{background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);border-co
 .form-input,.form-textarea{background:var(--bg);border:1px solid var(--border);padding:14px 16px;color:var(--text);font-family:var(--font-display);font-size:14px;outline:none;transition:border-color var(--transition);width:100%}
 .form-input:focus,.form-textarea:focus{border-color:var(--accent)}
 .form-textarea{resize:vertical;min-height:120px}
-.form-submit{background:var(--accent);color:#000;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:16px 32px;border:none;transition:all var(--transition);align-self:flex-start;width:100%}
+.form-submit{background:var(--accent);color:#000;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:16px 32px;border:none;transition:all var(--transition);width:100%}
 .form-submit:hover{background:#e8bd6a;transform:translateY(-1px)}
-.contact-info{display:flex;flex-direction:column;gap:32px}
+.contact-info{display:flex;flex-direction:column;gap:24px}
 .contact-card{background:var(--bg);border:1px solid var(--border);padding:28px}
 .cc-label{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:8px}
 .cc-value{font-size:15px;color:var(--text);transition:color var(--transition)}
 .cc-value:hover{color:var(--accent)}
-.social-links{display:flex;flex-direction:column;gap:12px}
+.social-links{display:flex;flex-direction:column;gap:0}
 .social-link{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);transition:all var(--transition)}
 .social-link:last-child{border-bottom:none}
 .social-link:hover{padding-left:8px}
 .social-link:hover .social-name{color:var(--accent)}
-.social-icon{width:20px;color:var(--text-dim);flex-shrink:0;font-family:var(--font-mono);font-size:12px}
+.social-icon{width:28px;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);flex-shrink:0}
 .social-name{font-size:14px;transition:color var(--transition)}
 .social-handle{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-left:auto}
 
-/* ==================== FOOTER ==================== */
 footer{padding:40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
 .footer-copy{font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}
 .footer-back{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:8px;transition:color var(--transition)}
 .footer-back:hover{color:var(--accent)}
 
-/* ==================== ANIMATIONS ==================== */
 .fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.6s,transform 0.6s}
 .fade-up.visible{opacity:1;transform:translateY(0)}
 .fade-up:nth-child(2){transition-delay:0.1s}
 .fade-up:nth-child(3){transition-delay:0.2s}
-.fade-up:nth-child(4){transition-delay:0.3s}
 
-/* ==================== MOBILE ==================== */
 .hamburger{display:none;flex-direction:column;gap:5px;z-index:200}
 .hamburger span{width:24px;height:1px;background:var(--text)}
 .mobile-menu{display:none;position:fixed;inset:0;background:var(--bg);z-index:150;flex-direction:column;align-items:center;justify-content:center;gap:32px}
 .mobile-menu.open{display:flex}
-.mobile-menu a{font-size:32px;font-weight:800;letter-spacing:-0.02em}
+.mobile-menu a{font-size:28px;font-weight:800;letter-spacing:-0.02em}
+
 @media(max-width:900px){
   .hamburger{display:flex}
-  .nav-links{display:none}
+  .nav-links,.nav-status{display:none}
   .about-grid,.contact-grid,.skills-grid{grid-template-columns:1fr}
   .projects-grid{grid-template-columns:1fr}
   .project-featured .project-inner{grid-template-columns:1fr}
   .hero-stats{display:none}
-  .arch-layer{grid-template-columns:1fr}
-  .wrapper,.nav,#hero,#about,#skills,#experience,#projects,#architecture,#contact{padding-left:24px;padding-right:24px}
+  #hero,#about,#skills,#experience,#projects,#contact{padding-left:24px;padding-right:24px}
+  nav{padding-left:24px;padding-right:24px}
+  .wrapper{padding:0 24px}
 }
-
-/* ==================== ACTIVE NAV ==================== */
-.nav-links a.active{color:var(--text)}
-
-/* ==================== TOOLTIP ==================== */
-[data-tooltip]{position:relative}
-[data-tooltip]:hover::after{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--border2);padding:4px 10px;font-family:var(--font-mono);font-size:10px;color:var(--text);white-space:nowrap;pointer-events:none;z-index:10}
 </style>
 </head>
-
 <body>
 
-<!-- CURSOR -->
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#hero" class="nav-logo">AM</a>
+  <a href="#hero" class="nav-logo">RGD</a>
   <div class="nav-links">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#architecture">Architecture</a>
+    <a href="#projects">Impact</a>
     <a href="#contact">Contact</a>
   </div>
   <div style="display:flex;align-items:center;gap:20px">
-    <div class="nav-status"><span class="status-dot"></span>Available for work</div>
-    <a href="#contact" class="nav-cta">Hire me</a>
+    <div class="nav-status"><span class="status-dot"></span>Open to opportunities</div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
   </div>
   <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
 </nav>
 
-<!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about" class="mobile-link">About</a>
   <a href="#skills" class="mobile-link">Skills</a>
   <a href="#experience" class="mobile-link">Experience</a>
-  <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#projects" class="mobile-link">Impact</a>
   <a href="#contact" class="mobile-link">Contact</a>
 </div>
 
-<!-- ==================== HERO ==================== -->
+<!-- HERO -->
 <section id="hero">
   <div class="hero-grid-bg"></div>
   <div class="hero-content">
-    <div class="hero-tag">Full-Stack Engineer & System Architect</div>
-    <h1 class="hero-name">Alex<br/><span>Mercer</span></h1>
-    <p class="hero-role">Building systems that scale from zero to millions</p>
-    <p class="hero-desc">Senior engineer with 8+ years crafting production-grade applications. I bridge the gap between elegant architecture and exceptional user experience — from database schema to pixel-perfect UI.</p>
+    <div class="hero-tag">Product Manager — Execution · Discovery · Delivery</div>
+    <h1 class="hero-name">Reza<br/><span>Ghalambor</span></h1>
+    <p class="hero-role">Turning ambiguous problems into shipped, measurable products</p>
+    <p class="hero-desc">Product manager with 9+ years of hands-on experience across e-commerce, travel, and SaaS. I work closely with engineering and design to clarify requirements, prioritise work, and deliver outcomes — not just features.</p>
     <div class="hero-actions">
-      <a href="#projects" class="btn-primary">
+      <a href="#experience" class="btn-primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        View my work
+        See my experience
       </a>
       <a href="#contact" class="btn-secondary">Get in touch</a>
     </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      <span>scroll</span>
-    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div><span>scroll</span></div>
   </div>
   <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-num">8+</div>
-      <div class="stat-label">Years exp.</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">34</div>
-      <div class="stat-label">Projects</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">12</div>
-      <div class="stat-label">Open source</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">4</div>
-      <div class="stat-label">Startups</div>
-    </div>
+    <div class="stat-item"><div class="stat-num">9+</div><div class="stat-label">Years exp.</div></div>
+    <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Companies</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Industries</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
   </div>
 </section>
 
-<!-- ==================== ABOUT ==================== -->
+<!-- ABOUT -->
 <section id="about">
   <div class="wrapper">
     <div class="about-grid">
       <div class="about-text">
         <div class="section-header fade-up">
           <div class="section-tag">About</div>
-          <h2 class="section-title">Engineering with <em>purpose</em></h2>
+          <h2 class="section-title">Product with <em>purpose</em></h2>
         </div>
-        <p class="fade-up">I'm a full-stack engineer who thinks in systems. Whether I'm designing a PostgreSQL schema that needs to handle 10M rows, or fine-tuning a React component's animation curve — I care equally about both ends of the stack.</p>
-        <p class="fade-up">My background spans early-stage startups where I've built entire platforms from scratch, to larger engineering orgs where I've led teams shipping complex distributed systems. I bring product intuition to engineering decisions, and engineering rigor to product thinking.</p>
-        <p class="fade-up">Currently focused on <strong>TypeScript</strong>, <strong>Go</strong>, and modern cloud-native architectures. I believe the best code is code that's easy to delete — written with clarity, designed for change.</p>
-        <p class="fade-up">Outside engineering: I write about systems design, contribute to open source, and occasionally build things that have no business model at all — just because they're interesting.</p>
+        <p class="fade-up">I'm a product manager who operates at the intersection of customer problems, business goals, and engineering reality. My approach is <strong>practical and data-aware</strong> — I focus on steady execution, clear communication, and measurable outcomes rather than process for its own sake.</p>
+        <p class="fade-up">Over 9 years I've owned product across e-commerce, travel booking, and SaaS — from early-stage startups where I wore every hat, to structured product teams where I led cross-functional squads across multiple markets.</p>
+        <p class="fade-up">I'm comfortable going deep into <strong>SQL and analytics</strong> to find the story in the data, then walking into a design review the same afternoon. I write clear PRDs, ask the right questions in discovery, and stay close to delivery until the feature ships and the metrics move.</p>
+        <p class="fade-up">Currently based in Tehran, working remotely with a Sweden-based team at Exirest, serving European travel markets. Open to new product roles — especially in international, remote-first environments.</p>
         <div class="tech-tags fade-up" style="margin-top:32px">
-          <div class="tech-tag">TypeScript</div>
-          <div class="tech-tag">Go</div>
-          <div class="tech-tag">React</div>
-          <div class="tech-tag">Node.js</div>
-          <div class="tech-tag">PostgreSQL</div>
-          <div class="tech-tag">Redis</div>
-          <div class="tech-tag">Kubernetes</div>
-          <div class="tech-tag">AWS</div>
-          <div class="tech-tag">Docker</div>
-          <div class="tech-tag">GraphQL</div>
-          <div class="tech-tag">Terraform</div>
-          <div class="tech-tag">Rust</div>
+          <div class="tech-tag">Product Ownership</div>
+          <div class="tech-tag">Backlog Management</div>
+          <div class="tech-tag">Agile / Scrum</div>
+          <div class="tech-tag">OKRs</div>
+          <div class="tech-tag">SQL</div>
+          <div class="tech-tag">Jira</div>
+          <div class="tech-tag">Figma</div>
+          <div class="tech-tag">Google Analytics</div>
+          <div class="tech-tag">Funnel Analysis</div>
+          <div class="tech-tag">PRDs</div>
+          <div class="tech-tag">Discovery</div>
+          <div class="tech-tag">Stakeholder Mgmt</div>
         </div>
       </div>
       <div class="about-aside fade-up">
         <div class="profile-card">
-          <div class="profile-avatar">AM</div>
-          <div class="profile-name">Alex Mercer</div>
-          <div class="profile-title">Senior Full-Stack Engineer</div>
+          <div class="profile-avatar">RG</div>
+          <div class="profile-name">Reza Ghalambor Dezfouli</div>
+          <div class="profile-title">Product Manager</div>
           <div class="profile-meta">
-            <div class="meta-row"><span class="meta-label">Location</span><span class="meta-value">Berlin, DE</span></div>
-            <div class="meta-row"><span class="meta-label">Experience</span><span class="meta-value">8+ years</span></div>
-            <div class="meta-row"><span class="meta-label">Focus</span><span class="meta-value">TypeScript · Go</span></div>
+            <div class="meta-row"><span class="meta-label">Location</span><span class="meta-value">Tehran, Iran</span></div>
+            <div class="meta-row"><span class="meta-label">Experience</span><span class="meta-value">9+ years</span></div>
+            <div class="meta-row"><span class="meta-label">Current</span><span class="meta-value">Exirest (Remote)</span></div>
             <div class="meta-row"><span class="meta-label">Status</span><span class="meta-value" style="color:var(--accent3)">● Open to offers</span></div>
-            <div class="meta-row"><span class="meta-label">Timezone</span><span class="meta-value">CET (UTC+1)</span></div>
+            <div class="meta-row"><span class="meta-label">Languages</span><span class="meta-value">EN · DE · FA</span></div>
           </div>
         </div>
         <div style="background:var(--surface);border:1px solid var(--border);padding:24px">
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:16px">Interests</div>
-          <div style="font-size:13px;color:var(--text-muted);line-height:2">Systems design · Open source · DX tooling · Performance engineering · Technical writing · Distributed systems</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:16px">Education</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div style="font-size:14px;color:var(--text);font-weight:600">M.Sc. Mechanical Engineering</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:2px">Applied Mechanics</div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px">
+              <div style="font-size:14px;color:var(--text);font-weight:600">B.Sc. Mechanical Engineering</div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px">
+              <div style="font-size:13px;color:var(--text-muted)">Certificate — Employee Performance Evaluation with OKR Model</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== SKILLS ==================== -->
+<!-- SKILLS -->
 <section id="skills">
   <div class="wrapper">
     <div class="section-header fade-up">
       <div class="section-tag">Skills</div>
-      <h2 class="section-title">Technical <em>expertise</em></h2>
+      <h2 class="section-title">Product <em>expertise</em></h2>
     </div>
     <div class="skills-grid">
       <div class="skill-category fade-up">
-        <div class="skill-cat-label">01 — Frontend</div>
-        <div class="skill-cat-title">UI & Client Engineering</div>
+        <div class="skill-cat-label">01 — Core PM</div>
+        <div class="skill-cat-title">Product Ownership & Delivery</div>
         <div class="skill-list">
-          <div class="skill-item"><span class="skill-name">React / Next.js</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div><span class="skill-pct">95</span></div>
-          <div class="skill-item"><span class="skill-name">TypeScript</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:93%"></div></div><span class="skill-pct">93</span></div>
-          <div class="skill-item"><span class="skill-name">CSS / Animation</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
-          <div class="skill-item"><span class="skill-name">Vue / Nuxt</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div><span class="skill-pct">78</span></div>
-          <div class="skill-item"><span class="skill-name">WebGL / Three.js</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div><span class="skill-pct">65</span></div>
+          <div class="skill-item"><span class="skill-name">Backlog & Prioritisation</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div><span class="skill-pct">95</span></div>
+          <div class="skill-item"><span class="skill-name">PRD Writing</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div><span class="skill-pct">92</span></div>
+          <div class="skill-item"><span class="skill-name">Product Discovery</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
+          <div class="skill-item"><span class="skill-name">Feature Iteration</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:93%"></div></div><span class="skill-pct">93</span></div>
+          <div class="skill-item"><span class="skill-name">Launch Support</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
         </div>
       </div>
       <div class="skill-category fade-up">
-        <div class="skill-cat-label">02 — Backend</div>
-        <div class="skill-cat-title">Server & API Engineering</div>
+        <div class="skill-cat-label">02 — Process</div>
+        <div class="skill-cat-title">Agile & Team Ways of Working</div>
         <div class="skill-list">
-          <div class="skill-item"><span class="skill-name">Node.js</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div><span class="skill-pct">95</span></div>
-          <div class="skill-item"><span class="skill-name">Go</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
-          <div class="skill-item"><span class="skill-name">GraphQL</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85</span></div>
-          <div class="skill-item"><span class="skill-name">REST / gRPC</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div><span class="skill-pct">92</span></div>
-          <div class="skill-item"><span class="skill-name">Rust</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div><span class="skill-pct">60</span></div>
+          <div class="skill-item"><span class="skill-name">Agile / Scrum</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:93%"></div></div><span class="skill-pct">93</span></div>
+          <div class="skill-item"><span class="skill-name">OKR Management</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
+          <div class="skill-item"><span class="skill-name">Cross-functional Collab.</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div><span class="skill-pct">95</span></div>
+          <div class="skill-item"><span class="skill-name">Stakeholder Mgmt</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
+          <div class="skill-item"><span class="skill-name">QA / UAT Collaboration</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85</span></div>
         </div>
       </div>
       <div class="skill-category fade-up">
-        <div class="skill-cat-label">03 — Infrastructure</div>
-        <div class="skill-cat-title">Cloud & DevOps</div>
+        <div class="skill-cat-label">03 — Data</div>
+        <div class="skill-cat-title">Analytics & Metrics</div>
         <div class="skill-list">
-          <div class="skill-item"><span class="skill-name">AWS / GCP</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
-          <div class="skill-item"><span class="skill-name">Kubernetes</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div><span class="skill-pct">82</span></div>
-          <div class="skill-item"><span class="skill-name">Docker</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:93%"></div></div><span class="skill-pct">93</span></div>
-          <div class="skill-item"><span class="skill-name">Terraform</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80</span></div>
-          <div class="skill-item"><span class="skill-name">CI/CD pipelines</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
+          <div class="skill-item"><span class="skill-name">Funnel Analysis</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
+          <div class="skill-item"><span class="skill-name">Google Analytics</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85</span></div>
+          <div class="skill-item"><span class="skill-name">SQL (basic)</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div><span class="skill-pct">70</span></div>
+          <div class="skill-item"><span class="skill-name">KPI Definition</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
+          <div class="skill-item"><span class="skill-name">Dashboard Building</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80</span></div>
         </div>
       </div>
       <div class="skill-category fade-up">
-        <div class="skill-cat-label">04 — Data</div>
-        <div class="skill-cat-title">Databases & Storage</div>
+        <div class="skill-cat-label">04 — Tools</div>
+        <div class="skill-cat-title">Product & Collaboration Tools</div>
         <div class="skill-list">
-          <div class="skill-item"><span class="skill-name">PostgreSQL</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div><span class="skill-pct">92</span></div>
-          <div class="skill-item"><span class="skill-name">Redis</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
-          <div class="skill-item"><span class="skill-name">MongoDB</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div><span class="skill-pct">78</span></div>
-          <div class="skill-item"><span class="skill-name">Elasticsearch</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:72%"></div></div><span class="skill-pct">72</span></div>
-          <div class="skill-item"><span class="skill-name">ClickHouse</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div><span class="skill-pct">65</span></div>
+          <div class="skill-item"><span class="skill-name">Jira / OpenProject</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div><span class="skill-pct">95</span></div>
+          <div class="skill-item"><span class="skill-name">Figma</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80</span></div>
+          <div class="skill-item"><span class="skill-name">Trello</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
+          <div class="skill-item"><span class="skill-name">Excel / Sheets</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
+          <div class="skill-item"><span class="skill-name">REST / JSON Basics</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:72%"></div></div><span class="skill-pct">72</span></div>
         </div>
       </div>
       <div class="skill-category fade-up">
-        <div class="skill-cat-label">05 — Architecture</div>
-        <div class="skill-cat-title">Systems & Patterns</div>
+        <div class="skill-cat-label">05 — Domain</div>
+        <div class="skill-cat-title">Industry Knowledge</div>
         <div class="skill-list">
-          <div class="skill-item"><span class="skill-name">Microservices</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
-          <div class="skill-item"><span class="skill-name">Event-driven</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85</span></div>
-          <div class="skill-item"><span class="skill-name">DDD</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80</span></div>
-          <div class="skill-item"><span class="skill-name">System design</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div><span class="skill-pct">92</span></div>
-          <div class="skill-item"><span class="skill-name">Performance eng.</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:87%"></div></div><span class="skill-pct">87</span></div>
+          <div class="skill-item"><span class="skill-name">Travel & Booking</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
+          <div class="skill-item"><span class="skill-name">E-commerce</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div><span class="skill-pct">92</span></div>
+          <div class="skill-item"><span class="skill-name">SaaS / Dev Tools</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div><span class="skill-pct">78</span></div>
+          <div class="skill-item"><span class="skill-name">Multi-market Products</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85</span></div>
+          <div class="skill-item"><span class="skill-name">Marketplace Platforms</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
         </div>
       </div>
       <div class="skill-category fade-up">
-        <div class="skill-cat-label">06 — Leadership</div>
-        <div class="skill-cat-title">Team & Product</div>
+        <div class="skill-cat-label">06 — Communication</div>
+        <div class="skill-cat-title">Languages & Soft Skills</div>
         <div class="skill-list">
-          <div class="skill-item"><span class="skill-name">Technical leading</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
-          <div class="skill-item"><span class="skill-name">Code review</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div><span class="skill-pct">95</span></div>
-          <div class="skill-item"><span class="skill-name">Mentorship</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
-          <div class="skill-item"><span class="skill-name">Product thinking</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div><span class="skill-pct">85</span></div>
-          <div class="skill-item"><span class="skill-name">Technical writing</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div><span class="skill-pct">80</span></div>
+          <div class="skill-item"><span class="skill-name">English (Professional)</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div><span class="skill-pct">90</span></div>
+          <div class="skill-item"><span class="skill-name">Persian (Native)</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:100%"></div></div><span class="skill-pct">100</span></div>
+          <div class="skill-item"><span class="skill-name">German (Basic)</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:30%"></div></div><span class="skill-pct">30</span></div>
+          <div class="skill-item"><span class="skill-name">Remote Collaboration</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div><span class="skill-pct">95</span></div>
+          <div class="skill-item"><span class="skill-name">Technical Writing</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div><span class="skill-pct">88</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== EXPERIENCE ==================== -->
+<!-- EXPERIENCE -->
 <section id="experience">
   <div class="wrapper">
     <div class="section-header fade-up">
@@ -480,268 +414,159 @@ footer{padding:40px;border-top:1px solid var(--border);display:flex;justify-cont
       <h2 class="section-title">Where I've <em>worked</em></h2>
     </div>
     <div class="timeline">
+
       <div class="timeline-item fade-up">
         <div class="timeline-dot"></div>
-        <div class="timeline-date">2022 — Present</div>
-        <div class="timeline-company">Acme Corp</div>
-        <div class="timeline-role">Staff Engineer — Platform</div>
-        <div class="timeline-desc">Led the architectural redesign of Acme's core data pipeline, reducing p99 latency by 68% and enabling real-time analytics at 50M events/day. Designed the multi-tenant infrastructure serving 3,000+ enterprise clients. Grew and mentored a team of 6 engineers across two time zones.</div>
+        <div class="timeline-date">Dec 2024 — Present</div>
+        <div class="timeline-company">Exirest</div>
+        <div class="timeline-role">Product Manager — Remote, Sweden-based</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Own day-to-day product work for a web-based travel and booking platform serving multiple European markets — from clarifying problems and defining requirements to supporting implementation and launches.</li>
+            <li>Engage with developers and designers to review solutions, clarify open questions, and keep work moving forward without bottlenecks.</li>
+            <li>Continuously refine and prioritise the backlog based on product needs, user feedback, and execution constraints.</li>
+            <li>Consider regional, legal, and operational differences across markets when defining product behaviour and edge cases.</li>
+          </ul>
+        </div>
         <div class="timeline-tags">
-          <div class="timeline-tag">Go</div><div class="timeline-tag">Kubernetes</div><div class="timeline-tag">Kafka</div><div class="timeline-tag">PostgreSQL</div><div class="timeline-tag">Terraform</div><div class="timeline-tag">React</div>
+          <div class="timeline-tag">Travel Platform</div><div class="timeline-tag">Multi-market</div><div class="timeline-tag">Jira</div><div class="timeline-tag">Remote</div><div class="timeline-tag">PRDs</div>
         </div>
       </div>
+
       <div class="timeline-item fade-up">
         <div class="timeline-dot"></div>
-        <div class="timeline-date">2019 — 2022</div>
-        <div class="timeline-company">Stratum Labs</div>
-        <div class="timeline-role">Senior Engineer — Full-Stack</div>
-        <div class="timeline-desc">Engineer #4 at a Series A devtools startup. Built the core product — a collaborative API testing platform — from ground up. Shipped real-time collaboration via CRDT, designed the billing system, and scaled infrastructure from 100 to 40,000 daily active users.</div>
+        <div class="timeline-date">Jun 2023 — Dec 2024</div>
+        <div class="timeline-company">Zemtrix</div>
+        <div class="timeline-role">Assistant Product Manager — Development Agency</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Contributed to product decisions across multiple client products by aligning delivery work with broader product goals and constraints.</li>
+            <li>Managed backlogs, defined requirements, and aligned work between product, engineering, and design across concurrent projects.</li>
+            <li>Built simple dashboards and reports to track usage and feature performance for client stakeholders.</li>
+            <li>Assisted with launch coordination and post-launch follow-up to ensure issues were addressed quickly.</li>
+          </ul>
+        </div>
         <div class="timeline-tags">
-          <div class="timeline-tag">TypeScript</div><div class="timeline-tag">Node.js</div><div class="timeline-tag">React</div><div class="timeline-tag">Redis</div><div class="timeline-tag">AWS</div><div class="timeline-tag">Stripe</div>
+          <div class="timeline-tag">Multi-client</div><div class="timeline-tag">Backlog Mgmt</div><div class="timeline-tag">Analytics</div><div class="timeline-tag">Launch Coordination</div>
         </div>
       </div>
+
       <div class="timeline-item fade-up">
         <div class="timeline-dot"></div>
-        <div class="timeline-date">2017 — 2019</div>
-        <div class="timeline-company">DataWeave</div>
-        <div class="timeline-role">Software Engineer</div>
-        <div class="timeline-desc">Built data ingestion pipelines processing 2TB/day of retail pricing data. Developed internal tooling for data quality monitoring, and contributed to the GraphQL API used by 15 enterprise clients. Introduced end-to-end testing that cut production incidents by 40%.</div>
+        <div class="timeline-date">Dec 2017 — May 2023</div>
+        <div class="timeline-company">TurboYadak</div>
+        <div class="timeline-role">Product Manager — E-commerce</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Owned backlog and execution for customer-facing and internal features, from initial ideas to live usage by a large user base over 5+ years.</li>
+            <li>Collaborated closely with support and operations teams to understand recurring issues and translate them into product improvements.</li>
+            <li>Reviewed analytics and funnel data post-launch to guide prioritisation, product direction, and revenue-focused improvements.</li>
+            <li>Aligned development, testing, and launch activities to ensure on-time and stable delivery.</li>
+          </ul>
+        </div>
         <div class="timeline-tags">
-          <div class="timeline-tag">Python</div><div class="timeline-tag">GraphQL</div><div class="timeline-tag">Elasticsearch</div><div class="timeline-tag">Docker</div><div class="timeline-tag">PostgreSQL</div>
+          <div class="timeline-tag">E-commerce</div><div class="timeline-tag">Funnel Analysis</div><div class="timeline-tag">Revenue Growth</div><div class="timeline-tag">Agile</div><div class="timeline-tag">5 years</div>
         </div>
       </div>
+
       <div class="timeline-item fade-up">
         <div class="timeline-dot"></div>
-        <div class="timeline-date">2016 — 2017</div>
-        <div class="timeline-company">Freelance</div>
-        <div class="timeline-role">Full-Stack Developer</div>
-        <div class="timeline-desc">Designed and delivered web platforms for 12+ clients across e-commerce, SaaS, and media. Specialized in performance optimization and accessibility-first development.</div>
+        <div class="timeline-date">Feb 2016 — Dec 2017</div>
+        <div class="timeline-company">Vbrands (TNA Company)</div>
+        <div class="timeline-role">Product Manager</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Owned backlog and feature execution for a web-based product from early stage through growth.</li>
+            <li>Collaborated with developers and design teams to align product changes with business needs.</li>
+            <li>Supported early product growth by shipping features iteratively and refining workflows based on real usage.</li>
+          </ul>
+        </div>
         <div class="timeline-tags">
-          <div class="timeline-tag">Node.js</div><div class="timeline-tag">React</div><div class="timeline-tag">MongoDB</div><div class="timeline-tag">Shopify</div>
+          <div class="timeline-tag">Early Stage</div><div class="timeline-tag">Web Product</div><div class="timeline-tag">Feature Delivery</div>
         </div>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- ==================== PROJECTS ==================== -->
+<!-- IMPACT / PROJECTS -->
 <section id="projects">
   <div class="wrapper">
     <div class="section-header fade-up">
-      <div class="section-tag">Projects</div>
-      <h2 class="section-title">Selected <em>work</em></h2>
+      <div class="section-tag">Selected Impact</div>
+      <h2 class="section-title">What I've <em>delivered</em></h2>
     </div>
     <div class="projects-grid">
-      <!-- FEATURED PROJECT -->
+
+      <!-- FEATURED -->
       <div class="project-card project-featured fade-up">
         <div class="project-num">01 — Featured</div>
         <div class="project-inner">
           <div>
-            <div class="project-title" style="font-size:28px">Orbit — Real-time API Platform</div>
-            <div class="project-desc">A collaborative API testing and documentation platform with real-time multiplayer editing via CRDTs, environment management, request history, and team workspaces. Used by 40,000+ developers daily.</div>
+            <div class="project-title" style="font-size:26px">Accommodation Data Import — Exirest</div>
+            <div class="project-desc">Led end-to-end design and execution of accommodation data imports for a European travel platform. Translated complex backend schemas and business rules into validated, import-ready datasets — enabling the platform launch on schedule across multiple markets.</div>
             <div class="project-tags">
-              <div class="project-tag">TypeScript</div><div class="project-tag">React</div><div class="project-tag">Node.js</div><div class="project-tag">WebSockets</div><div class="project-tag">PostgreSQL</div><div class="project-tag">Redis</div><div class="project-tag">AWS</div>
+              <div class="project-tag">Travel Platform</div><div class="project-tag">Data Architecture</div><div class="project-tag">Multi-market</div><div class="project-tag">Cross-team</div>
             </div>
-            <div class="project-links">
-              <a href="#" class="project-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>Live demo</a>
-              <a href="#" class="project-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>GitHub</a>
-            </div>
+            <div class="project-result">Enabled on-time platform launch across European markets</div>
           </div>
-          <div class="project-screenshot">
-            <div class="screenshot-ui">
-              <div class="ui-topbar">
-                <div class="ui-dot" style="background:#ff5f57"></div>
-                <div class="ui-dot" style="background:#ffbd2e"></div>
-                <div class="ui-dot" style="background:#28c840"></div>
-              </div>
-              <div class="ui-body">
-                <div class="ui-sidebar"></div>
-                <div class="ui-main">
-                  <div class="ui-line accent"></div>
-                  <div class="ui-line short"></div>
-                  <div class="ui-line"></div>
-                  <div class="ui-line short"></div>
-                  <div class="ui-line"></div>
-                  <div class="ui-line short" style="width:40%"></div>
-                </div>
-              </div>
+          <div class="impact-box">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:8px">Key outcomes</div>
+            <div class="impact-metric">
+              <div class="impact-num">Multi</div>
+              <div class="impact-label">European markets launched</div>
+            </div>
+            <div class="impact-metric">
+              <div class="impact-num">100%</div>
+              <div class="impact-label">Data validation coverage before import</div>
+            </div>
+            <div class="impact-metric">
+              <div class="impact-num">0</div>
+              <div class="impact-label">Launch-blocking data issues</div>
             </div>
           </div>
         </div>
       </div>
-      <!-- PROJECT 2 -->
+
       <div class="project-card fade-up">
         <div class="project-num">02</div>
-        <div class="project-title">FlowDB — Schema Migration Tool</div>
-        <div class="project-desc">Zero-downtime PostgreSQL schema migrations with automatic rollback, diff visualization, and CI/CD integration. 2,400+ GitHub stars.</div>
-        <div class="project-tags"><div class="project-tag">Go</div><div class="project-tag">PostgreSQL</div><div class="project-tag">CLI</div></div>
-        <div class="project-links">
-          <a href="#" class="project-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>2.4k stars</a>
-        </div>
+        <div class="project-title">Onboarding & Approval Workflows — Exirest</div>
+        <div class="project-desc">Defined and shaped accommodation onboarding and approval workflows by benchmarking competitors and identifying critical data requirements. Aligned product processes with operational needs and quality standards across markets.</div>
+        <div class="project-tags"><div class="project-tag">Discovery</div><div class="project-tag">Competitor Analysis</div><div class="project-tag">Workflow Design</div></div>
+        <div class="project-result">Clear onboarding process aligned across ops and product</div>
       </div>
-      <!-- PROJECT 3 -->
+
       <div class="project-card fade-up">
         <div class="project-num">03</div>
-        <div class="project-title">Beacon — Analytics Engine</div>
-        <div class="project-desc">Privacy-first web analytics with sub-1kb script, real-time dashboards, and event funnels. Self-hostable. Used by 800+ sites.</div>
-        <div class="project-tags"><div class="project-tag">TypeScript</div><div class="project-tag">ClickHouse</div><div class="project-tag">Next.js</div><div class="project-tag">Vercel</div></div>
-        <div class="project-links">
-          <a href="#" class="project-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>Live</a>
-          <a href="#" class="project-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>GitHub</a>
-        </div>
+        <div class="project-title">Performance Dashboards — Zemtrix</div>
+        <div class="project-desc">Built usage and feature performance dashboards for multiple client products at a development agency. Turned raw analytics data into clear reports that stakeholders could act on for prioritisation decisions.</div>
+        <div class="project-tags"><div class="project-tag">Analytics</div><div class="project-tag">Dashboards</div><div class="project-tag">Stakeholder Reporting</div></div>
+        <div class="project-result">Data-driven prioritisation across multiple client teams</div>
       </div>
-      <!-- PROJECT 4 -->
+
       <div class="project-card fade-up">
         <div class="project-num">04</div>
-        <div class="project-title">Synapse — Distributed Task Queue</div>
-        <div class="project-desc">High-throughput job processing library for Node.js with priority queuing, dead-letter handling, and observability built-in. 100M+ jobs processed in production.</div>
-        <div class="project-tags"><div class="project-tag">Node.js</div><div class="project-tag">Redis</div><div class="project-tag">TypeScript</div><div class="project-tag">OpenTelemetry</div></div>
-        <div class="project-links">
-          <a href="#" class="project-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>npm</a>
-        </div>
+        <div class="project-title">Revenue-focused Funnel Improvements — TurboYadak</div>
+        <div class="project-desc">Over 5+ years at TurboYadak, continuously reviewed funnel analytics post-launch to identify drop-off points and prioritise improvements. Delivered incremental feature iterations that improved usability, conversion, and operational efficiency for a large e-commerce user base.</div>
+        <div class="project-tags"><div class="project-tag">E-commerce</div><div class="project-tag">Funnel Optimisation</div><div class="project-tag">Revenue</div><div class="project-tag">Agile</div></div>
+        <div class="project-result">Sustained improvements to conversion and usability over 5 years</div>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- ==================== ARCHITECTURE ==================== -->
-<section id="architecture">
-  <div class="wrapper">
-    <div class="section-header fade-up">
-      <div class="section-tag">System Design</div>
-      <h2 class="section-title">How I <em>architect</em></h2>
-    </div>
-    <div class="arch-container fade-up">
-      <div class="arch-title">// portfolio_site — system architecture</div>
-
-      <!-- ARCH DIAGRAM -->
-      <div class="arch-diagram">
-        <div class="arch-layer">
-          <div class="arch-layer-label">Client Layer</div>
-          <div class="arch-layer-content">
-            <div class="arch-node highlight">Next.js 14 App Router</div>
-            <div class="arch-node highlight">React Server Components</div>
-            <div class="arch-node">Tailwind CSS</div>
-            <div class="arch-node">Framer Motion</div>
-            <div class="arch-node">React Query</div>
-          </div>
-        </div>
-        <div class="arch-layer">
-          <div class="arch-layer-label">API Layer</div>
-          <div class="arch-layer-content">
-            <div class="arch-node accent2">REST API (Go / Fiber)</div>
-            <div class="arch-node accent2">GraphQL (Apollo)</div>
-            <div class="arch-node">JWT Auth</div>
-            <div class="arch-node">Rate Limiting</div>
-            <div class="arch-node">Request Validation</div>
-          </div>
-        </div>
-        <div class="arch-layer">
-          <div class="arch-layer-label">Service Layer</div>
-          <div class="arch-layer-content">
-            <div class="arch-node">Contact Service</div>
-            <div class="arch-node">Email Service (Resend)</div>
-            <div class="arch-node">Analytics Service</div>
-            <div class="arch-node">CMS Service (Contentful)</div>
-          </div>
-        </div>
-        <div class="arch-layer">
-          <div class="arch-layer-label">Data Layer</div>
-          <div class="arch-layer-content">
-            <div class="arch-node accent3">PostgreSQL (primary)</div>
-            <div class="arch-node accent3">Redis (cache/sessions)</div>
-            <div class="arch-node">S3 (static assets)</div>
-            <div class="arch-node">Cloudflare CDN</div>
-          </div>
-        </div>
-        <div class="arch-layer">
-          <div class="arch-layer-label">Infra / Ops</div>
-          <div class="arch-layer-content">
-            <div class="arch-node">Vercel (frontend)</div>
-            <div class="arch-node">Railway (backend)</div>
-            <div class="arch-node">GitHub Actions (CI/CD)</div>
-            <div class="arch-node">Sentry (errors)</div>
-            <div class="arch-node">Grafana (monitoring)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FILE STRUCTURE -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px">
-        <div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:12px">// File Structure</div>
-          <div class="file-tree">
-            <div class="ft-dir">portfolio/</div>
-            <div class="ft-dir" style="padding-left:16px">├─ apps/</div>
-            <div class="ft-file">web/               # Next.js frontend</div>
-            <div class="ft-file">api/               # Go REST API</div>
-            <div class="ft-dir" style="padding-left:16px">├─ packages/</div>
-            <div class="ft-file">ui/                # Shared components</div>
-            <div class="ft-file">config/            # Shared configs</div>
-            <div class="ft-file">types/             # Shared types</div>
-            <div class="ft-dir" style="padding-left:16px">├─ infra/</div>
-            <div class="ft-file">terraform/         # IaC definitions</div>
-            <div class="ft-file">docker/            # Container configs</div>
-            <div class="ft-file last">k8s/               # K8s manifests</div>
-          </div>
-        </div>
-        <div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:12px">// Database Schema (core)</div>
-          <div class="file-tree">
-            <div class="ft-dir">contacts</div>
-            <div class="ft-file">id uuid PK</div>
-            <div class="ft-file">name varchar(120)</div>
-            <div class="ft-file">email varchar(254)</div>
-            <div class="ft-file">message text</div>
-            <div class="ft-file last">created_at timestamptz</div>
-            <div class="ft-dir" style="margin-top:12px">analytics_events</div>
-            <div class="ft-file">id uuid PK</div>
-            <div class="ft-file">event_type varchar(50)</div>
-            <div class="ft-file">page varchar(255)</div>
-            <div class="ft-file">session_id uuid</div>
-            <div class="ft-file last">ts timestamptz</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- API ENDPOINTS -->
-      <div style="margin-top:32px">
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:16px">// API Endpoints</div>
-        <table class="api-table">
-          <thead>
-            <tr>
-              <th style="width:80px">Method</th>
-              <th style="width:220px">Route</th>
-              <th>Description</th>
-              <th style="width:120px">Auth</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><span class="api-method post">POST</span></td><td class="api-route">/api/contact</td><td class="api-desc">Submit contact form — validates, stores, sends email</td><td class="api-desc">Public + ratelimit</td></tr>
-            <tr><td><span class="api-method get">GET</span></td><td class="api-route">/api/projects</td><td class="api-desc">Return list of projects (cached 1hr)</td><td class="api-desc">Public</td></tr>
-            <tr><td><span class="api-method get">GET</span></td><td class="api-route">/api/projects/:id</td><td class="api-desc">Return single project with full detail</td><td class="api-desc">Public</td></tr>
-            <tr><td><span class="api-method post">POST</span></td><td class="api-route">/api/analytics/event</td><td class="api-desc">Track page view or interaction event</td><td class="api-desc">Public</td></tr>
-            <tr><td><span class="api-method get">GET</span></td><td class="api-route">/api/admin/contacts</td><td class="api-desc">Paginated list of contact submissions</td><td class="api-desc">Admin JWT</td></tr>
-            <tr><td><span class="api-method put">PUT</span></td><td class="api-route">/api/admin/projects/:id</td><td class="api-desc">Update project data</td><td class="api-desc">Admin JWT</td></tr>
-            <tr><td><span class="api-method delete">DELETE</span></td><td class="api-route">/api/admin/contacts/:id</td><td class="api-desc">Delete a contact record</td><td class="api-desc">Admin JWT</td></tr>
-            <tr><td><span class="api-method get">GET</span></td><td class="api-route">/api/health</td><td class="api-desc">Liveness / readiness probe</td><td class="api-desc">Public</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== CONTACT ==================== -->
+<!-- CONTACT -->
 <section id="contact">
   <div class="wrapper">
     <div class="section-header fade-up">
       <div class="section-tag">Contact</div>
-      <h2 class="section-title">Let's <em>work together</em></h2>
+      <h2 class="section-title">Let's <em>talk</em></h2>
     </div>
     <div class="contact-grid">
       <div class="fade-up">
-        <p style="font-size:15px;color:var(--text-muted);line-height:1.9;margin-bottom:32px">I'm currently open to senior/staff engineering roles, interesting contract work, and founding-engineer positions at early-stage startups. If you're working on something ambitious — let's talk.</p>
+        <p style="font-size:15px;color:var(--text-muted);line-height:1.9;margin-bottom:32px">I'm currently open to senior PM roles, remote-first opportunities, and international product teams — particularly in travel, e-commerce, or SaaS. If you're building something meaningful and need a PM who ships, I'd love to hear from you.</p>
         <form class="contact-form" id="contactForm">
           <div class="form-group">
             <label class="form-label">Name</label>
@@ -752,12 +577,12 @@ footer{padding:40px;border-top:1px solid var(--border);display:flex;justify-cont
             <input type="email" class="form-input" placeholder="your@email.com" required/>
           </div>
           <div class="form-group">
-            <label class="form-label">Company / Project</label>
+            <label class="form-label">Company / Role</label>
             <input type="text" class="form-input" placeholder="Where are you from?"/>
           </div>
           <div class="form-group">
             <label class="form-label">Message</label>
-            <textarea class="form-textarea" placeholder="Tell me about what you're building..." required></textarea>
+            <textarea class="form-textarea" placeholder="Tell me about the role or product..." required></textarea>
           </div>
           <button type="submit" class="form-submit" id="submitBtn">Send message →</button>
           <div id="formMsg" style="font-family:var(--font-mono);font-size:12px;display:none;padding:12px;border:1px solid var(--accent3);color:var(--accent3)">✓ Message sent! I'll get back to you within 24–48 hours.</div>
@@ -766,36 +591,30 @@ footer{padding:40px;border-top:1px solid var(--border);display:flex;justify-cont
       <div class="contact-info fade-up">
         <div class="contact-card">
           <div class="cc-label">Email</div>
-          <a href="mailto:alex@alexmercer.dev" class="cc-value">alex@alexmercer.dev</a>
+          <a href="mailto:rezaghdezfouli@gmail.com" class="cc-value">rezaghdezfouli@gmail.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="cc-label">Phone</div>
+          <a href="tel:+989030500689" class="cc-value">+98 903 050 0689</a>
         </div>
         <div class="contact-card">
           <div class="cc-label">Location</div>
-          <div class="cc-value">Berlin, Germany — CET (UTC+1)</div>
+          <div class="cc-value">Tehran, Iran — Open to remote worldwide</div>
         </div>
         <div class="contact-card">
           <div class="cc-label">Response time</div>
           <div class="cc-value">24–48 hours</div>
         </div>
         <div class="social-links">
-          <a href="#" class="social-link">
-            <div class="social-icon">GH</div>
-            <div class="social-name">GitHub</div>
-            <div class="social-handle">@alexmercer</div>
-          </a>
-          <a href="#" class="social-link">
+          <a href="https://linkedin.com" class="social-link">
             <div class="social-icon">LI</div>
             <div class="social-name">LinkedIn</div>
-            <div class="social-handle">in/alexmercer</div>
+            <div class="social-handle">Reza Ghalambor</div>
           </a>
-          <a href="#" class="social-link">
-            <div class="social-icon">X</div>
-            <div class="social-name">Twitter / X</div>
-            <div class="social-handle">@alexmercer</div>
-          </a>
-          <a href="#" class="social-link">
-            <div class="social-icon">MD</div>
-            <div class="social-name">Medium / Blog</div>
-            <div class="social-handle">alexmercer.dev/blog</div>
+          <a href="mailto:rezaghdezfouli@gmail.com" class="social-link">
+            <div class="social-icon">GM</div>
+            <div class="social-name">Email</div>
+            <div class="social-handle">rezaghdezfouli@gmail.com</div>
           </a>
         </div>
       </div>
@@ -803,9 +622,8 @@ footer{padding:40px;border-top:1px solid var(--border);display:flex;justify-cont
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="footer-copy">© 2025 Alex Mercer — Built with precision, not frameworks</div>
+  <div class="footer-copy">© 2025 Reza Ghalambor Dezfouli — Product Manager</div>
   <a href="#hero" class="footer-back">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     Back to top
@@ -813,62 +631,44 @@ footer{padding:40px;border-top:1px solid var(--border);display:flex;justify-cont
 </footer>
 
 <script>
-// ==================== CURSOR ====================
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursor-ring');
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
 let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
 function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
 animRing();
 
-// ==================== NAV SCROLL ====================
 const navbar=document.getElementById('navbar');
-window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>60)});
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
 
-// ==================== MOBILE MENU ====================
 const hamburger=document.getElementById('hamburger');
 const mobileMenu=document.getElementById('mobileMenu');
 hamburger.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
 document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>mobileMenu.classList.remove('open')));
 
-// ==================== INTERSECTION OBSERVER ====================
-const observer=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('visible');
-      // animate skill bars
-      e.target.querySelectorAll('.skill-item').forEach(si=>si.classList.add('visible'));
-    }
-  });
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
 },{threshold:0.1,rootMargin:'0px 0px -60px 0px'});
-
 document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
 
-// skill bars via separate observer
-const skillObs=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('.skill-item').forEach(si=>si.classList.add('visible'));
-    }
-  });
+const skillObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.skill-item').forEach(si=>si.classList.add('visible'))});
 },{threshold:0.2});
 document.querySelectorAll('.skill-category').forEach(el=>skillObs.observe(el));
 
-// ==================== ACTIVE NAV LINKS ====================
 const sections=document.querySelectorAll('section[id]');
 const navLinks=document.querySelectorAll('.nav-links a');
-const navObserver=new IntersectionObserver((entries)=>{
+const navObserver=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
       navLinks.forEach(l=>l.classList.remove('active'));
-      const active=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
-      if(active)active.classList.add('active');
+      const a=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if(a)a.classList.add('active');
     }
   });
 },{threshold:0.4});
 sections.forEach(s=>navObserver.observe(s));
 
-// ==================== CONTACT FORM ====================
 document.getElementById('contactForm').addEventListener('submit',function(e){
   e.preventDefault();
   const btn=document.getElementById('submitBtn');
@@ -880,18 +680,6 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
     this.reset();
   },1200);
 });
-
-// ==================== COUNTER ANIMATION ====================
-function animCounter(el,target,duration=1200){
-  let start=null;
-  const step=ts=>{
-    if(!start)start=ts;
-    const prog=Math.min((ts-start)/duration,1);
-    el.textContent=Math.floor(prog*target)+(prog<1?'':el.dataset.suffix||'');
-    if(prog<1)requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 </script>
 </body>
 </html>
